@@ -661,4 +661,6 @@ Per species (test split):
 
 ## Licence
 
-Ultralytics is licensed under AGPL-3.0. This is acceptable for academic use that is not distributed. Distributing the code or offering it as a network service requires a review of the AGPL-3.0 terms.
+The code in this repository is released under the [MIT licence](LICENSE).
+
+It depends on Ultralytics, which is not included here and is licensed under AGPL-3.0. Distributing this project together with Ultralytics, or offering it as a network service, must also meet the AGPL-3.0 terms. The Chula-ParasiteEgg-11 dataset is not included and has its own terms.

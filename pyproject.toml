@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "parasite-eggs"
 version = "0.1.0"
 description = "Detection and species classification of intestinal parasite eggs (Chula-ParasiteEgg-11) with YOLO trained from scratch."
+license = { text = "MIT" }
 requires-python = ">=3.13"
 dependencies = [
     "ultralytics==8.4.216",
