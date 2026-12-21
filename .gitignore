@@ -1,0 +1,26 @@
+# Raw archives and generated data (regenerable, large)
+*.zip
+data/
+datasets/
+runs/
+reports/
+build/
+
+# Model weights
+*.pt
+*.onnx
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local caches
+.mypy_cache/
+.ruff_cache/
+
+# Submission package (personal data, weights)
+oddanie/

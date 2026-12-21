@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parasite egg detector</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Parasite egg detector</h1>
+    <p id="model-info" class="muted">Loading model information...</p>
+  </header>
+
+  <p id="error-line" class="error-line" role="alert" hidden></p>
+
+  <main class="page">
+    <div class="top">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Image</h2>
+        <label for="sample-select">Sample from the test set</label>
+        <select id="sample-select">
+          <option value="">Choose a sample...</option>
+        </select>
+
+        <input id="file-input" class="visually-hidden" type="file" accept="image/jpeg,image/png">
+        <label class="dropzone" id="dropzone" for="file-input">
+          Drop a JPEG or PNG here, or click to choose a file
+        </label>
+      </section>
+
+      <section class="panel stage" aria-labelledby="view-title">
+        <h2 id="view-title">YOLO detections</h2>
+        <canvas id="canvas" width="640" height="480" aria-label="Image with detected eggs"></canvas>
+        <p id="placeholder" class="muted">Pick a sample or upload an image to start.</p>
+        <div class="slider-row">
+          <label for="conf-slider">Confidence threshold: <output id="conf-value">0.25</output></label>
+          <input id="conf-slider" type="range" min="0.05" max="1" step="0.01" value="0.25">
+        </div>
+      </section>
+    </div>
+
+    <section id="comparison" class="comparison" aria-labelledby="comparison-title" hidden>
+      <h2 id="comparison-title">Comparison</h2>
+      <p id="agreement" class="agreement" hidden></p>
+      <p id="truth" class="muted" hidden></p>
+      <div id="columns" class="columns">
+        <section class="panel" aria-labelledby="yolo-title">
+          <h3 id="yolo-title">YOLO</h3>
+          <p id="yolo-verdict" class="verdict"></p>
+          <ul id="detection-list" class="plain-list"></ul>
+          <p id="latency" class="muted"></p>
+          <figure class="overlay">
+            <p id="occlusion-status" class="overlay-status muted"></p>
+            <img id="occlusion-image" alt="YOLO occlusion overlay" hidden>
+            <figcaption>Occlusion: red = hiding this region lowers YOLO's confidence</figcaption>
+          </figure>
+        </section>
+
+        <section id="resnet-column" class="panel" aria-labelledby="resnet-title">
+          <h3 id="resnet-title">ResNet baseline</h3>
+          <p id="resnet-verdict" class="verdict"></p>
+          <div id="baseline-bars"></div>
+          <figure class="overlay">
+            <p id="gradcam-status" class="overlay-status muted"></p>
+            <img id="gradcam-image" alt="ResNet Grad-CAM overlay" hidden>
+            <figcaption>Grad-CAM: regions driving the ResNet decision</figcaption>
+          </figure>
+        </section>
+      </div>
+      <button id="retry-button" type="button" hidden>Explain again</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

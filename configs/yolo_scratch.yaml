@@ -1,0 +1,19 @@
+# YOLO trained from scratch (architecture YAML, no pretrained weights).
+model: yolo26s.yaml
+data: data/yolo/dataset.yaml
+epochs: 300
+patience: 50
+imgsz: 640
+batch: 16
+amp: true
+cache: ram
+workers: 8
+seed: 42
+deterministic: true
+flipud: 0.5
+save_period: 10
+fraction: 1.0
+device: "0"
+project: runs/detect
+name: yolo26s_scratch
+pretrained: false

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parasite-eggs"
+version = "0.1.0"
+description = "Detection and species classification of intestinal parasite eggs (Chula-ParasiteEgg-11) with YOLO trained from scratch."
+requires-python = ">=3.13"
+dependencies = [
+    "ultralytics==8.4.216",
+    "torch==2.6.0",
+    "torchvision==0.21.0",
+    "numpy>=2.0",
+    "matplotlib>=3.10",
+    "pillow>=13.0.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.4", "pytest-cov>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+parasite_eggs = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = [
+    "gpu: needs a CUDA GPU; skipped automatically when CUDA is unavailable",
+]
+filterwarnings = ["ignore::DeprecationWarning:pkg_resources.*"]
+
+[tool.coverage.run]
+source = ["parasite_eggs"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if __name__ == .__main__.:"]

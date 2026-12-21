@@ -1,0 +1,20 @@
+# YOLO26s fine-tuned from the official COCO-pretrained weights (variant to the scratch run).
+# 30 epochs: compared with the scratch run at the same epoch and on the test split.
+model: yolo26s.pt
+data: data/yolo/dataset.yaml
+epochs: 30
+patience: 50
+imgsz: 640
+batch: 16
+amp: true
+cache: ram
+workers: 8
+seed: 42
+deterministic: true
+flipud: 0.5
+save_period: 10
+fraction: 1.0
+device: "0"
+project: runs/detect
+name: yolo26s_pretrained
+pretrained: true
